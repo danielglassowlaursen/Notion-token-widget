@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Token Usage</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #000;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+    
+    .container {
+      text-align: center;
+      padding: 40px;
+      width: 100%;
+      max-width: 600px;
+    }
+    
+    .header-badge {
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-bottom: 40px;
+      display: inline-block;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.6);
+    }
+    
+    .header-badge span {
+      color: #fff;
+      font-weight: 600;
+    }
+    
+    .totals {
+      display: flex;
+      gap: 60px;
+      justify-content: center;
+      align-items: baseline;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+    }
+    
+    .total-card {
+      text-align: center;
+    }
+    
+    .total-card.primary .number {
+      font-size: 80px;
+      font-weight: 200;
+      line-height: 1;
+      letter-spacing: -3px;
+    }
+    
+    .total-card.secondary .number {
+      font-size: 48px;
+      font-weight: 200;
+      line-height: 1;
+      letter-spacing: -1px;
+      color: rgba(255,255,255,0.5);
+    }
+    
+    .total-card .label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.3);
+      margin-top: 12px;
+    }
+    
+    .divider {
+      width: 1px;
+      height: 60px;
+      background: rgba(255,255,255,0.1);
+    }
+    
+    .chart-section {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 40px;
+      margin-top: 10px;
+    }
+    
+    .chart-section h3 {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 25px;
+      font-weight: 400;
+    }
+    
+    .chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      height: 120px;
+      padding: 0 20px;
+    }
+    
+    .bar-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .bar {
+      width: 24px;
+      background: linear-gradient(to top, rgba(255,255,255,0.3), rgba(255,255,255,0.6));
+      border-radius: 4px 4px 0 0;
+      min-height: 4px;
+      transition: height 0.3s ease;
+    }
+    
+    .bar:hover {
+      background: linear-gradient(to top, rgba(255,255,255,0.5), rgba(255,255,255,0.9));
+    }
+    
+    .bar-label {
+      font-size: 9px;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.5px;
+    }
+    
+    .cost-section {
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .cost {
+      font-size: 36px;
+      font-weight: 200;
+      color: rgba(255,255,255,0.7);
+    }
+    
+    .cost-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.25);
+      margin-top: 8px;
+    }
+
+    .model-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-badge">🦞 <span id="model">Claude Opus</span></div>
+    
+    <div class="totals">
+      <div class="total-card primary">
+        <div class="number" id="totalTokens">0</div>
+        <div class="label">Total Tokens</div>
+      </div>
+      <div class="divider"></div>
+      <div class="total-card secondary">
+        <div class="number" id="sessions">0</div>
+        <div class="label">Sessions</div>
+      </div>
+    </div>
+    
+    <div class="chart-section">
+      <h3>Last 7 Days</h3>
+      <div class="chart" id="chart"></div>
+    </div>
+    
+    <div class="cost-section">
+      <div class="cost">$<span id="totalCost">0.00</span></div>
+      <div class="cost-label">Estimated Cost</div>
+      <div class="model-badge" id="dateRange">Loading...</div>
+    </div>
+  </div>
+
+  <script>
+    // Data injected by sync script
+    const DATA = {"entries": [{"date": "2026-02-03", "tokens": 187768, "input": 50, "output": 1212, "sessions": 6, "cost": 0.0916, "model": "claude-opus-4-5"}], "updated": "2026-02-03T17:12:15.341099"};
+
+    function formatNumber(num) {
+      if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+      if (num >= 1000) return (num / 1000).toFixed(0) + 'k';
+      return num.toString();
+    }
+
+    function render() {
+      const entries = DATA.entries || [];
+      const last7 = entries.slice(-7);
+      
+      // Calculate totals
+      const totalTokens = entries.reduce((sum, e) => sum + (e.tokens || 0), 0);
+      const totalSessions = entries.reduce((sum, e) => sum + (e.sessions || 0), 0);
+      const totalCost = entries.reduce((sum, e) => sum + (e.cost || 0), 0);
+      const primaryModel = entries[entries.length - 1]?.model || 'unknown';
+      
+      // Update stats
+      document.getElementById('totalTokens').textContent = formatNumber(totalTokens);
+      document.getElementById('sessions').textContent = totalSessions;
+      document.getElementById('totalCost').textContent = totalCost.toFixed(2);
+      document.getElementById('model').textContent = primaryModel.replace('claude-', '').replace('-', ' ');
+      
+      // Date range
+      if (entries.length > 0) {
+        const first = entries[0].date;
+        const last = entries[entries.length - 1].date;
+        document.getElementById('dateRange').textContent = entries.length === 1 
+          ? last 
+          : `${first} → ${last}`;
+      }
+      
+      // Render chart
+      const chart = document.getElementById('chart');
+      chart.innerHTML = '';
+      
+      const maxTokens = Math.max(...last7.map(e => e.tokens || 0), 1);
+      
+      last7.forEach(entry => {
+        const height = ((entry.tokens || 0) / maxTokens) * 100;
+        const dayName = new Date(entry.date).toLocaleDateString('en', { weekday: 'short' }).slice(0, 2);
+        
+        const container = document.createElement('div');
+        container.className = 'bar-container';
+        container.innerHTML = `
+          <div class="bar" style="height: ${Math.max(height, 4)}px" title="${formatNumber(entry.tokens)} tokens"></div>
+          <div class="bar-label">${dayName}</div>
+        `;
+        chart.appendChild(container);
+      });
+    }
+    
+    render();
+  </script>
+</body>
+</html>
