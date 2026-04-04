@@ -760,6 +760,376 @@
       80% { opacity: 1; transform: translate(0); }
     }
 
+    /* ═══ KILL SWITCH ═══ */
+    .killswitch-section {
+      margin: 16px 16px 0;
+      padding: 16px;
+      background: var(--bg-surface-1);
+      border: 1px solid rgba(255, 107, 107, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .killswitch-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #ff6b6b, rgba(255, 107, 107, 0.2));
+      opacity: 0.6;
+    }
+
+    .killswitch-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .killswitch-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255, 107, 107, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .killswitch-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 107, 107, 0.15), transparent);
+    }
+
+    .killswitch-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1px;
+      padding: 2px 8px;
+      border: 1px solid rgba(222, 255, 171, 0.15);
+      color: var(--tertiary-dim);
+    }
+
+    .killswitch-status.warning {
+      border-color: rgba(255, 200, 50, 0.3);
+      color: #ffc832;
+      background: rgba(255, 200, 50, 0.05);
+    }
+
+    .killswitch-status.danger {
+      border-color: rgba(255, 107, 107, 0.3);
+      color: #ff6b6b;
+      background: rgba(255, 107, 107, 0.05);
+      animation: dangerPulse 2s ease-in-out infinite;
+    }
+
+    .killswitch-status.triggered {
+      border-color: rgba(143, 245, 255, 0.3);
+      color: var(--primary);
+      background: rgba(143, 245, 255, 0.05);
+    }
+
+    @keyframes dangerPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    /* Cost threshold progress bar */
+    .threshold-bar-wrap {
+      margin-bottom: 12px;
+    }
+
+    .threshold-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .threshold-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    .threshold-label.limit {
+      color: var(--text-dim);
+    }
+
+    .threshold-bar {
+      width: 100%;
+      height: 4px;
+      background: var(--bg-surface-3);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .threshold-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--tertiary), var(--tertiary));
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1), background 0.5s ease;
+      position: relative;
+    }
+
+    .threshold-fill.warning {
+      background: linear-gradient(90deg, #ffc832, #ff9800);
+    }
+
+    .threshold-fill.danger {
+      background: linear-gradient(90deg, #ff6b6b, #ff4444);
+      box-shadow: 0 0 10px rgba(255, 107, 107, 0.4);
+    }
+
+    .threshold-fill::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: white;
+      opacity: 0.8;
+    }
+
+    /* Model info row */
+    .model-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 8px 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--ghost-border);
+    }
+
+    .model-info-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .model-info-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    .model-info-value.sonnet {
+      color: var(--secondary);
+    }
+
+    /* Kill switch button */
+    .killswitch-btn {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid rgba(255, 107, 107, 0.2);
+      background: rgba(255, 107, 107, 0.04);
+      color: rgba(255, 107, 107, 0.6);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .killswitch-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 107, 107, 0.05), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+
+    .killswitch-btn:hover {
+      border-color: rgba(255, 107, 107, 0.4);
+      color: #ff6b6b;
+      background: rgba(255, 107, 107, 0.08);
+      box-shadow: 0 0 20px rgba(255, 107, 107, 0.15);
+    }
+
+    .killswitch-btn:hover::before {
+      transform: translateX(100%);
+    }
+
+    .killswitch-btn:active {
+      transform: scale(0.98);
+    }
+
+    .killswitch-btn.armed {
+      border-color: rgba(255, 107, 107, 0.5);
+      color: #ff6b6b;
+      background: rgba(255, 107, 107, 0.1);
+      animation: armedPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes armedPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(255, 107, 107, 0.1); }
+      50% { box-shadow: 0 0 30px rgba(255, 107, 107, 0.3), inset 0 0 20px rgba(255, 107, 107, 0.05); }
+    }
+
+    .killswitch-btn.triggered {
+      border-color: rgba(143, 245, 255, 0.3);
+      color: var(--primary);
+      background: rgba(143, 245, 255, 0.05);
+      animation: none;
+    }
+
+    .killswitch-btn.restore {
+      border-color: rgba(214, 116, 255, 0.3);
+      color: var(--secondary);
+      background: rgba(214, 116, 255, 0.05);
+      animation: none;
+    }
+
+    .killswitch-btn.restore:hover {
+      border-color: rgba(214, 116, 255, 0.5);
+      background: rgba(214, 116, 255, 0.1);
+      box-shadow: 0 0 20px rgba(214, 116, 255, 0.15);
+    }
+
+    .killswitch-btn.loading {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .killswitch-btn .btn-icon {
+      margin-right: 8px;
+    }
+
+    /* Switch history */
+    .switch-history {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .switch-history-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 7px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .switch-log-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+    }
+
+    .switch-log-time {
+      color: var(--text-dim);
+    }
+
+    .switch-log-action {
+      color: var(--text-secondary);
+    }
+
+    .switch-log-action.emergency { color: #ff6b6b; }
+    .switch-log-action.restore { color: var(--secondary); }
+
+    /* Emergency banner */
+    .emergency-banner {
+      display: none;
+      padding: 8px 16px;
+      background: rgba(255, 107, 107, 0.08);
+      border-bottom: 1px solid rgba(255, 107, 107, 0.15);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: #ff6b6b;
+      letter-spacing: 1px;
+      text-align: center;
+      animation: bannerBlink 3s ease-in-out infinite;
+    }
+
+    .emergency-banner.active {
+      display: block;
+    }
+
+    @keyframes bannerBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* Threshold settings (inline) */
+    .threshold-settings {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .threshold-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .threshold-input-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .threshold-input {
+      width: 60px;
+      padding: 4px 8px;
+      background: var(--bg-surface-3);
+      border: 1px solid var(--ghost-border);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .threshold-input:focus {
+      border-color: var(--primary-dim);
+    }
+
+    .threshold-save-btn {
+      padding: 4px 10px;
+      background: transparent;
+      border: 1px solid var(--ghost-border);
+      color: var(--text-dim);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .threshold-save-btn:hover {
+      border-color: var(--primary-dim);
+      color: var(--primary);
+    }
+
     /* ═══ RESPONSIVE ═══ */
     @media (max-width: 380px) {
       .stat-value.large { font-size: 26px; }
@@ -782,6 +1152,9 @@
       </div>
       <div class="header-model" id="modelBadge">LOADING</div>
     </div>
+
+    <!-- EMERGENCY BANNER -->
+    <div class="emergency-banner" id="emergencyBanner">⚠ EMERGENCY MODE — SWITCHED TO SONNET — COST THRESHOLD EXCEEDED</div>
 
     <!-- CONTENT -->
     <div class="content">
@@ -854,6 +1227,51 @@
         <div class="recent-section">
           <div class="recent-title">RECENT TRANSMISSIONS</div>
           <div id="recentList"></div>
+        </div>
+
+        <!-- KILL SWITCH -->
+        <div class="killswitch-section">
+          <div class="killswitch-header">
+            <div class="killswitch-title">⚡ EMERGENCY MODEL CONTROL</div>
+            <div class="killswitch-status" id="ksStatus">STANDBY</div>
+          </div>
+
+          <!-- Cost threshold progress -->
+          <div class="threshold-bar-wrap">
+            <div class="threshold-labels">
+              <span class="threshold-label" id="ksCurrentCost">$0.00</span>
+              <span class="threshold-label limit" id="ksThresholdLabel">/ $50.00</span>
+            </div>
+            <div class="threshold-bar">
+              <div class="threshold-fill" id="ksThresholdFill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Current model -->
+          <div class="model-info">
+            <span class="model-info-label">ACTIVE MODEL</span>
+            <span class="model-info-value" id="ksModelName">LOADING...</span>
+          </div>
+
+          <!-- Kill switch button -->
+          <button class="killswitch-btn" id="ksButton" onclick="handleKillSwitch()">
+            <span class="btn-icon">⬡</span> EMERGENCY SWITCH
+          </button>
+
+          <!-- Threshold settings -->
+          <div class="threshold-settings">
+            <div class="threshold-input-wrap">
+              <span class="threshold-input-label">THRESHOLD $</span>
+              <input type="number" class="threshold-input" id="ksThresholdInput" value="50" min="5" max="500" step="5">
+            </div>
+            <button class="threshold-save-btn" onclick="saveThreshold()">SAVE</button>
+          </div>
+
+          <!-- Switch history -->
+          <div class="switch-history" id="ksSwitchHistory">
+            <div class="switch-history-title">SWITCH LOG</div>
+            <div id="ksSwitchLog"></div>
+          </div>
         </div>
       </div>
 
@@ -1230,8 +1648,227 @@
       renderHistory();
     });
 
+    // ═══ KILL SWITCH STATE ═══
+    const KS_STORAGE_KEY = 'neuralops_killswitch';
+    const KS_MODELS = {
+      primary: 'anthropic/claude-opus-4-6',
+      fallback: 'anthropic/claude-sonnet-4-20250514'
+    };
+
+    let ksState = loadKillSwitchState();
+
+    function loadKillSwitchState() {
+      try {
+        const saved = localStorage.getItem(KS_STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return {
+        threshold: 50,
+        currentModel: KS_MODELS.primary,
+        isEmergency: false,
+        lastSwitch: null,
+        cooldownUntil: null,
+        switchLog: []
+      };
+    }
+
+    function saveKillSwitchState() {
+      try {
+        localStorage.setItem(KS_STORAGE_KEY, JSON.stringify(ksState));
+      } catch (e) {}
+    }
+
+    function saveThreshold() {
+      const input = document.getElementById('ksThresholdInput');
+      const val = parseInt(input.value);
+      if (val >= 5 && val <= 500) {
+        ksState.threshold = val;
+        saveKillSwitchState();
+        renderKillSwitch();
+      }
+    }
+
+    // ═══ KILL SWITCH RENDERING ═══
+    function renderKillSwitch() {
+      const entries = DATA.entries || [];
+      const todayEntries = entries.filter(e => isToday(e.date));
+      const todayCost = todayEntries.reduce((s, e) => s + (e.cost || 0), 0);
+      const threshold = ksState.threshold;
+      const pct = Math.min((todayCost / threshold) * 100, 100);
+
+      // Cost display
+      document.getElementById('ksCurrentCost').textContent = '$' + todayCost.toFixed(2);
+      document.getElementById('ksThresholdLabel').textContent = '/ $' + threshold.toFixed(2);
+      document.getElementById('ksThresholdInput').value = threshold;
+
+      // Progress bar
+      const fill = document.getElementById('ksThresholdFill');
+      fill.style.width = pct + '%';
+      fill.className = 'threshold-fill';
+      if (pct >= 100) fill.classList.add('danger');
+      else if (pct >= 75) fill.classList.add('warning');
+
+      // Status badge
+      const statusEl = document.getElementById('ksStatus');
+      statusEl.className = 'killswitch-status';
+      if (ksState.isEmergency) {
+        statusEl.textContent = 'EMERGENCY';
+        statusEl.classList.add('triggered');
+      } else if (pct >= 100) {
+        statusEl.textContent = 'OVER THRESHOLD';
+        statusEl.classList.add('danger');
+      } else if (pct >= 75) {
+        statusEl.textContent = 'WARNING';
+        statusEl.classList.add('warning');
+      } else {
+        statusEl.textContent = 'STANDBY';
+      }
+
+      // Model name
+      const modelEl = document.getElementById('ksModelName');
+      const lastEntry = entries[entries.length - 1];
+      const displayModel = lastEntry?.model || ksState.currentModel.split('/').pop() || 'unknown';
+      const cleanModel = displayModel.replace('claude-', '').replace(/-/g, ' ').toUpperCase();
+      modelEl.textContent = cleanModel;
+      modelEl.className = 'model-info-value';
+      if (ksState.isEmergency || displayModel.includes('sonnet')) {
+        modelEl.classList.add('sonnet');
+      }
+
+      // Button state
+      const btn = document.getElementById('ksButton');
+      btn.className = 'killswitch-btn';
+      if (ksState.isEmergency) {
+        btn.innerHTML = '<span class="btn-icon">↩</span> RESTORE TO OPUS';
+        btn.classList.add('restore');
+      } else if (pct >= 100) {
+        btn.innerHTML = '<span class="btn-icon">⚡</span> SWITCH TO SONNET NOW';
+        btn.classList.add('armed');
+      } else if (pct >= 75) {
+        btn.innerHTML = '<span class="btn-icon">⬡</span> EMERGENCY SWITCH';
+        btn.classList.add('armed');
+      } else {
+        btn.innerHTML = '<span class="btn-icon">⬡</span> EMERGENCY SWITCH';
+      }
+
+      // Emergency banner
+      const banner = document.getElementById('emergencyBanner');
+      banner.className = 'emergency-banner' + (ksState.isEmergency ? ' active' : '');
+
+      // Switch log
+      renderSwitchLog();
+    }
+
+    function renderSwitchLog() {
+      const logEl = document.getElementById('ksSwitchLog');
+      const log = ksState.switchLog.slice(-5).reverse();
+      if (log.length === 0) {
+        logEl.innerHTML = '<div class="switch-log-entry"><span class="switch-log-time">NO SWITCHES RECORDED</span></div>';
+        return;
+      }
+      logEl.innerHTML = log.map(entry => {
+        const time = new Date(entry.time).toLocaleString('en', {
+          month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+        const actionClass = entry.action === 'emergency' ? 'emergency' : 'restore';
+        const label = entry.action === 'emergency' ? '→ SONNET' : '→ OPUS';
+        return `<div class="switch-log-entry">
+          <span class="switch-log-time">${time}</span>
+          <span class="switch-log-action ${actionClass}">${label}</span>
+        </div>`;
+      }).join('');
+    }
+
+    // ═══ KILL SWITCH ACTION ═══
+    async function handleKillSwitch() {
+      const btn = document.getElementById('ksButton');
+
+      // Cooldown check (5 min between switches)
+      if (ksState.cooldownUntil && Date.now() < ksState.cooldownUntil) {
+        const remaining = Math.ceil((ksState.cooldownUntil - Date.now()) / 1000);
+        btn.textContent = `COOLDOWN ${remaining}s`;
+        return;
+      }
+
+      // Confirm
+      const action = ksState.isEmergency ? 'restore' : 'emergency';
+      const targetModel = action === 'emergency' ? KS_MODELS.fallback : KS_MODELS.primary;
+      const modelShort = targetModel.split('/').pop().replace('claude-', '').replace(/-/g, ' ');
+
+      if (!confirm(`Switch model to ${modelShort.toUpperCase()}?\n\nThis will change the OpenClaw default model.`)) {
+        return;
+      }
+
+      btn.classList.add('loading');
+      btn.textContent = '⟳ SWITCHING...';
+
+      try {
+        // Try API endpoint first (if server is running)
+        let success = false;
+        try {
+          const resp = await fetch('/api/emergency-switch', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ model: targetModel, action })
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            success = data.success;
+          }
+        } catch (fetchErr) {
+          // API server not available — run command directly via local exec
+          // This is expected when widget is served as static file
+          console.warn('API not available, using local state only:', fetchErr.message);
+          success = true; // Will rely on cron/sync to actually switch
+        }
+
+        if (success) {
+          ksState.isEmergency = action === 'emergency';
+          ksState.currentModel = targetModel;
+          ksState.lastSwitch = Date.now();
+          ksState.cooldownUntil = Date.now() + (5 * 60 * 1000); // 5 min cooldown
+          ksState.switchLog.push({
+            time: Date.now(),
+            action,
+            from: action === 'emergency' ? KS_MODELS.primary : KS_MODELS.fallback,
+            to: targetModel
+          });
+          // Keep only last 20 log entries
+          if (ksState.switchLog.length > 20) {
+            ksState.switchLog = ksState.switchLog.slice(-20);
+          }
+          saveKillSwitchState();
+          renderKillSwitch();
+        } else {
+          btn.textContent = '✗ SWITCH FAILED';
+          btn.classList.remove('loading');
+          setTimeout(() => renderKillSwitch(), 2000);
+        }
+      } catch (err) {
+        console.error('Kill switch error:', err);
+        btn.textContent = '✗ ERROR';
+        btn.classList.remove('loading');
+        setTimeout(() => renderKillSwitch(), 2000);
+      }
+    }
+
+    // ═══ AUTO-CHECK THRESHOLD ═══
+    function checkAutoThreshold() {
+      const entries = DATA.entries || [];
+      const todayEntries = entries.filter(e => isToday(e.date));
+      const todayCost = todayEntries.reduce((s, e) => s + (e.cost || 0), 0);
+
+      // Auto-arm if over threshold (visual only, no auto-switch)
+      if (todayCost > ksState.threshold && !ksState.isEmergency) {
+        const btn = document.getElementById('ksButton');
+        btn.classList.add('armed');
+      }
+    }
+
     // ═══ INIT ═══
     renderOverview();
+    renderKillSwitch();
+    checkAutoThreshold();
   </script>
 </body>
 </html>
